@@ -1,0 +1,1131 @@
+:root {
+    /* Dark Italian Mafia Color Palette */
+    --bg-dark: #0d0d0d;
+    /* Pure black background */
+    --bg-darker: #000000;
+    /* Absolute black */
+    --bg-card: rgba(20, 15, 15, 0.95);
+    /* Dark charcoal with red tint */
+    --bg-card-hover: rgba(30, 20, 20, 1);
+
+    /* Mafia Colors */
+    --mafia-red: #8B0000;
+    /* Dark blood red */
+    --mafia-gold: #D4AF37;
+    /* Italian gold */
+    --mafia-burgundy: #4A0E0E;
+    /* Deep burgundy */
+    --mafia-cream: #F5E6D3;
+    /* Cream accent */
+    --mafia-black: #1a1a1a;
+    /* Softer black for cards */
+
+    /* Signal Colors */
+    --signal-up: #2d5016;
+    /* Dark forest green */
+    --signal-down: #8B0000;
+    /* Blood red */
+    --signal-wait: #4a4a4a;
+    /* Charcoal gray */
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #8B0000, #4A0E0E);
+    --gradient-success: linear-gradient(135deg, #2d5016, #1a3009);
+    --gradient-danger: linear-gradient(135deg, #8B0000, #5a0000);
+    --gradient-gold: linear-gradient(135deg, #D4AF37, #B8941E);
+
+    /* Shadows & Glows */
+    --glow-red: 0 0 25px rgba(139, 0, 0, 0.6);
+    --glow-gold: 0 0 25px rgba(212, 175, 55, 0.4);
+    --glow-green: 0 0 20px rgba(45, 80, 22, 0.5);
+
+    /* Typography */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --text-primary: #F5E6D3;
+    /* Cream for main text */
+    --text-secondary: #b0a090;
+    /* Muted cream */
+    --text-gold: #D4AF37;
+    /* Gold for accents */
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Border Radius */
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.5rem;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* Ensure proper viewport handling */
+@viewport {
+    width: device-width;
+    zoom: 1.0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: var(--bg-darker);
+    color: var(--text-primary);
+    /* Cream text */
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Mafia Background Animation */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(139, 0, 0, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(74, 14, 14, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+    z-index: -1;
+    animation: bgPulse 15s ease-in-out infinite;
+}
+
+@keyframes bgPulse {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+    width: 100%;
+}
+
+/* Header Styles */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-md);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.logo h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: rgba(0, 240, 255, 0.1);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--neon-cyan);
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Control Panel */
+.control-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    backdrop-filter: blur(10px);
+    width: 100%;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.control-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.select-input {
+    padding: 1rem;
+    background: rgba(10, 14, 26, 0.8);
+    border: 2px solid rgba(0, 240, 255, 0.3);
+    border-radius: var(--radius-md);
+    color: #e5e7eb;
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.select-input:hover {
+    border-color: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+.select-input:focus {
+    outline: none;
+    border-color: var(--neon-purple);
+    box-shadow: var(--glow-purple);
+}
+
+.select-input option {
+    background: var(--bg-dark);
+    padding: 0.5rem;
+}
+
+/* Buttons */
+.btn-primary {
+    padding: 1rem 2.5rem;
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: var(--radius-md);
+    color: white;
+    font-family: var(--font-primary);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 240, 255, 0.5);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-icon {
+    font-size: 1.5rem;
+}
+
+.btn-secondary {
+    padding: 0.75rem 1.5rem;
+    background: rgba(168, 85, 247, 0.2);
+    border: 2px solid var(--neon-purple);
+    border-radius: var(--radius-md);
+    color: white;
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.btn-secondary:hover {
+    background: rgba(168, 85, 247, 0.3);
+    box-shadow: var(--glow-purple);
+}
+
+/* Signal Card */
+.signal-card {
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+    backdrop-filter: blur(10px);
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.signal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.signal-header h2 {
+    font-size: 1.75rem;
+    font-weight: 800;
+}
+
+.signal-badge {
+    padding: 0.75rem 2rem;
+    border-radius: var(--radius-md);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    animation: glow 2s infinite;
+}
+
+.signal-badge.buy {
+    background: var(--gradient-success);
+    box-shadow: var(--glow-green);
+}
+
+.signal-badge.sell {
+    background: var(--gradient-danger);
+    box-shadow: var(--glow-red);
+}
+
+.signal-badge.wait {
+    background: var(--gradient-warning);
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+}
+
+@keyframes glow {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.confidence-bar-container {
+    margin-bottom: var(--spacing-lg);
+}
+
+.confidence-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+    color: var(--neon-cyan);
+}
+
+.confidence-bar {
+    height: 30px;
+    background: rgba(10, 14, 26, 0.8);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+.confidence-fill {
+    height: 100%;
+    background: var(--gradient-primary);
+    transition: width 1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 1rem;
+    font-weight: 700;
+}
+
+.signal-reasoning {
+    padding: var(--spacing-md);
+    background: rgba(10, 14, 26, 0.5);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--neon-purple);
+}
+
+.signal-reasoning h3 {
+    font-size: 1.1rem;
+    color: var(--neon-purple);
+    margin-bottom: var(--spacing-xs);
+}
+
+.signal-reasoning p {
+    line-height: 1.8;
+    color: #d1d5db;
+}
+
+/* TradingView Chart Container */
+.chart-container {
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--neon-purple);
+    box-shadow: var(--glow-purple);
+    backdrop-filter: blur(10px);
+    animation: slideIn 0.5s ease;
+}
+
+.chart-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    color: var(--neon-purple);
+}
+
+.tradingview-widget-container {
+    width: 100%;
+    height: 500px;
+    background: rgba(10, 14, 26, 0.5);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+#tradingview_chart {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* Indicators Grid */
+.indicators-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.indicator-card {
+    padding: var(--spacing-md);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all var(--transition-normal);
+}
+
+.indicator-card:hover {
+    border-color: var(--neon-purple);
+    transform: translateY(-5px);
+    box-shadow: var(--glow-purple);
+}
+
+.indicator-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-sm);
+}
+
+.indicator-icon {
+    font-size: 1.5rem;
+}
+
+.indicator-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--neon-cyan);
+}
+
+.indicator-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-xs);
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.indicator-status {
+    font-size: 0.875rem;
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+/* Price Info Card */
+.price-info-card {
+    padding: var(--spacing-lg);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(236, 72, 153, 0.2);
+    backdrop-filter: blur(10px);
+    margin-bottom: var(--spacing-lg);
+}
+
+.price-info-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--neon-pink);
+}
+
+.price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.price-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: var(--spacing-sm);
+    background: rgba(10, 14, 26, 0.5);
+    border-radius: var(--radius-md);
+}
+
+.price-label {
+    font-size: 0.875rem;
+    color: #9ca3af;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.price-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #e5e7eb;
+}
+
+.price-value.highlight {
+    color: var(--neon-cyan);
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    gap: var(--spacing-md);
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(0, 240, 255, 0.1);
+    border-top: 4px solid var(--neon-cyan);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-spinner p {
+    font-size: 1.1rem;
+    color: var(--neon-cyan);
+    font-weight: 600;
+}
+
+/* Settings Panel */
+.settings-panel {
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.settings-container {
+    max-width: 800px;
+}
+
+.settings-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.settings-icon {
+    font-size: 1.5rem;
+}
+
+.settings-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--neon-purple);
+}
+
+.settings-content {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: flex-end;
+}
+
+.input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.input-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+}
+
+.input-field {
+    padding: 1rem;
+    background: rgba(10, 14, 26, 0.8);
+    border: 2px solid rgba(0, 240, 255, 0.3);
+    border-radius: var(--radius-md);
+    color: #e5e7eb;
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    transition: all var(--transition-normal);
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+/* Responsive Design */
+
+/* Large Desktop */
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1600px;
+    }
+
+    .indicators-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Optimize for large screens */
+    .control-panel {
+        grid-template-columns: 1fr 1fr auto;
+    }
+
+    .tradingview-widget-container {
+        height: 550px;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1025px) and (max-width: 1399px) {
+    .indicators-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Adjust control panel for better fit */
+    .control-panel {
+        grid-template-columns: 1fr 1fr auto;
+    }
+}
+
+/* Tablet and Below */
+@media (max-width: 1024px) {
+    .container {
+        padding: var(--spacing-md);
+    }
+
+    .indicators-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .control-panel {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .btn-primary {
+        grid-column: 1 / -1;
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Ensure proper spacing */
+    .control-group {
+        min-width: 0;
+    }
+}
+
+/* Mobile Landscape and Below */
+@media (max-width: 768px) {
+    .container {
+        padding: var(--spacing-sm);
+    }
+
+    .header {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        text-align: center;
+        padding: var(--spacing-md);
+    }
+
+    .logo {
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .logo h1 {
+        font-size: 1.4rem;
+    }
+
+    .logo-icon {
+        font-size: 1.8rem;
+    }
+
+    .status-bar {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .control-panel {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-md);
+    }
+
+    .btn-primary {
+        width: 100%;
+        justify-content: center;
+        padding: 1.1rem;
+        font-size: 1rem;
+    }
+
+    .signal-card {
+        padding: var(--spacing-md);
+    }
+
+    .signal-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+
+    .signal-header h2 {
+        font-size: 1.4rem;
+    }
+
+    .signal-badge {
+        padding: 0.6rem 1.5rem;
+        font-size: 1.1rem;
+        width: 100%;
+        text-align: center;
+    }
+
+    .chart-container {
+        padding: var(--spacing-md);
+    }
+
+    .tradingview-widget-container {
+        height: 350px;
+    }
+
+    .indicators-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+
+    .indicator-card {
+        padding: var(--spacing-md);
+    }
+
+    .indicator-value {
+        font-size: 2rem;
+    }
+
+    .price-info-card {
+        padding: var(--spacing-md);
+    }
+
+    .price-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .settings-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-secondary {
+        width: 100%;
+    }
+
+    /* Improve readability on medium screens */
+    .signal-reasoning p {
+        font-size: 0.9rem;
+    }
+
+    .indicator-status {
+        font-size: 0.8rem;
+    }
+}
+
+/* Mobile Portrait */
+@media (max-width: 480px) {
+    :root {
+        --spacing-xs: 0.4rem;
+        --spacing-sm: 0.8rem;
+        --spacing-md: 1rem;
+        --spacing-lg: 1.3rem;
+        --spacing-xl: 1.6rem;
+    }
+
+    .container {
+        padding: 0.6rem;
+    }
+
+    .header {
+        padding: 0.8rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .logo h1 {
+        font-size: 1.1rem;
+        line-height: 1.3;
+    }
+
+    .logo-icon {
+        font-size: 1.5rem;
+    }
+
+    .status-indicator {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    .control-panel {
+        padding: 0.8rem;
+    }
+
+    .control-group label {
+        font-size: 0.75rem;
+    }
+
+    .select-input {
+        padding: 0.7rem;
+        font-size: 0.85rem;
+    }
+
+    .btn-primary {
+        padding: 0.9rem;
+        font-size: 0.9rem;
+    }
+
+    .btn-icon {
+        font-size: 1.1rem;
+    }
+
+    .signal-card {
+        padding: 0.8rem;
+    }
+
+    .signal-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .signal-badge {
+        padding: 0.5rem 1rem;
+        font-size: 0.95rem;
+    }
+
+    .confidence-bar {
+        height: 20px;
+    }
+
+    .confidence-label {
+        font-size: 0.8rem;
+    }
+
+    .signal-reasoning {
+        padding: 0.8rem;
+    }
+
+    .signal-reasoning h3 {
+        font-size: 0.9rem;
+    }
+
+    .signal-reasoning p {
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
+
+    .chart-container {
+        padding: 0.8rem;
+    }
+
+    .chart-title {
+        font-size: 1.1rem;
+    }
+
+    .tradingview-widget-container {
+        height: 280px;
+    }
+
+    .indicator-card {
+        padding: 0.8rem;
+    }
+
+    .indicator-header h3 {
+        font-size: 0.8rem;
+    }
+
+    .indicator-icon {
+        font-size: 1.1rem;
+    }
+
+    .indicator-value {
+        font-size: 1.6rem;
+    }
+
+    .indicator-status {
+        font-size: 0.7rem;
+    }
+
+    .price-info-card {
+        padding: 0.8rem;
+    }
+
+    .price-info-card h3 {
+        font-size: 1.1rem;
+    }
+
+    .price-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+
+    .price-item {
+        padding: 0.6rem;
+    }
+
+    .price-label {
+        font-size: 0.7rem;
+    }
+
+    .price-value {
+        font-size: 1.1rem;
+    }
+
+    .settings-panel {
+        padding: 0.8rem;
+    }
+
+    .settings-header h3 {
+        font-size: 1rem;
+    }
+
+    .input-field {
+        padding: 0.7rem;
+        font-size: 0.85rem;
+    }
+
+    .btn-secondary {
+        padding: 0.7rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    /* Ensure proper wrapping on small screens */
+    .control-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-primary {
+        grid-column: 1;
+        width: 100%;
+    }
+}
+
+/* Extra Small Mobile (iPhone SE, etc - up to 375px) */
+@media (max-width: 375px) {
+    .container {
+        padding: 0.5rem;
+    }
+
+    .header {
+        padding: 0.6rem;
+    }
+
+    .logo h1 {
+        font-size: 0.9rem;
+    }
+
+    .logo-icon {
+        font-size: 1.3rem;
+    }
+
+    .header-content h1 {
+        font-size: 1.3rem;
+    }
+
+    .signal-header h2 {
+        font-size: 0.9rem;
+    }
+
+    .signal-badge {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .price-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .control-panel {
+        padding: 0.6rem;
+    }
+
+    .tradingview-widget-container {
+        height: 220px;
+    }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+
+    .btn-primary,
+    .btn-secondary,
+    .select-input {
+        min-height: 44px;
+        /* iOS touch target minimum */
+    }
+}
+
+/* Improved Mobile Responsiveness */
+@media (max-width: 400px) {
+    .control-panel {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+
+    .btn-primary {
+        grid-column: 1;
+    }
+
+    .indicators-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .price-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .signal-badge {
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .tradingview-widget-container {
+        height: 250px;
+    }
+}
+
+.select-input option {
+    padding: 1rem;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-primary);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-purple);
+}

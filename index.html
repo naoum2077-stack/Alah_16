@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="HandheldFriendly" content="true">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0e1a">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Antigravity AI Forex Trading - Professional trading analysis powered by AI with real-time technical indicators, live charts, and intelligent buy/sell signals.">
+    <meta name="keywords"
+        content="forex trading, AI trading, technical analysis, forex signals, trading bot, MFI, RSI, EMA, forex indicators">
+    <meta name="author" content="Antigravity AI">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Antigravity AI Forex Trading">
+    <meta property="og:description"
+        content="Professional AI-powered forex trading analysis with real-time indicators and live charts">
+    <meta property="og:image" content="/og-image.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Power Bot - AI Trading Analysis">
+    <meta name="twitter:description" content="Professional AI-powered forex trading analysis">
+    <meta name="twitter:image" content="/og-image.png">
+
+    <title>Power Bot - AI Trading Analysis</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <h1>Power Bot</h1>
+            </div>
+            <div class="status-bar">
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Ready</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header-content">
+                <h1>🧠 POWER BOT</h1>
+                <p class="subtitle">AI-Powered Trading Intelligence</p>
+            </div>
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <div class="control-group">
+                    <label for="currencyPair">Currency Pair</label>
+                    <select id="currencyPair" class="select-input" aria-label="Select currency pair">
+                        <optgroup label="Major Pairs">
+                            <option value="EUR/USD">EUR/USD - Euro / US Dollar</option>
+                            <option value="USD/JPY">USD/JPY - US Dollar / Japanese Yen</option>
+                            <option value="GBP/USD">GBP/USD - British Pound / US Dollar</option>
+                            <option value="USD/CHF">USD/CHF - US Dollar / Swiss Franc</option>
+                            <option value="USD/CAD">USD/CAD - US Dollar / Canadian Dollar</option>
+                            <option value="AUD/USD">AUD/USD - Australian Dollar / US Dollar</option>
+                            <option value="NZD/USD">NZD/USD - New Zealand Dollar / US Dollar</option>
+                        </optgroup>
+                        <optgroup label="EUR Cross Pairs">
+                            <option value="EUR/GBP">EUR/GBP - Euro / British Pound</option>
+                            <option value="EUR/JPY">EUR/JPY - Euro / Japanese Yen</option>
+                            <option value="EUR/CHF">EUR/CHF - Euro / Swiss Franc</option>
+                            <option value="EUR/AUD">EUR/AUD - Euro / Australian Dollar</option>
+                            <option value="EUR/CAD">EUR/CAD - Euro / Canadian Dollar</option>
+                            <option value="EUR/NZD">EUR/NZD - Euro / New Zealand Dollar</option>
+                        </optgroup>
+                        <optgroup label="GBP Cross Pairs">
+                            <option value="GBP/JPY">GBP/JPY - British Pound / Japanese Yen</option>
+                            <option value="GBP/CHF">GBP/CHF - British Pound / Swiss Franc</option>
+                            <option value="GBP/AUD">GBP/AUD - British Pound / Australian Dollar</option>
+                            <option value="GBP/CAD">GBP/CAD - British Pound / Canadian Dollar</option>
+                            <option value="GBP/NZD">GBP/NZD - British Pound / New Zealand Dollar</option>
+                        </optgroup>
+                        <optgroup label="JPY Cross Pairs">
+                            <option value="AUD/JPY">AUD/JPY - Australian Dollar / Japanese Yen</option>
+                            <option value="CAD/JPY">CAD/JPY - Canadian Dollar / Japanese Yen</option>
+                            <option value="NZD/JPY">NZD/JPY - New Zealand Dollar / Japanese Yen</option>
+                            <option value="CHF/JPY">CHF/JPY - Swiss Franc / Japanese Yen</option>
+                        </optgroup>
+                        <optgroup label="Other Cross Pairs">
+                            <option value="AUD/CAD">AUD/CAD - Australian Dollar / Canadian Dollar</option>
+                            <option value="AUD/CHF">AUD/CHF - Australian Dollar / Swiss Franc</option>
+                            <option value="AUD/NZD">AUD/NZD - Australian Dollar / New Zealand Dollar</option>
+                            <option value="CAD/CHF">CAD/CHF - Canadian Dollar / Swiss Franc</option>
+                            <option value="NZD/CHF">NZD/CHF - New Zealand Dollar / Swiss Franc</option>
+                            <option value="NZD/CAD">NZD/CAD - New Zealand Dollar / Canadian Dollar</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="timeframe">Timeframe</label>
+                    <select id="timeframe" class="select-input" aria-label="Select timeframe">
+                        <option value="1min">1 Minute</option>
+                        <option value="5min">5 Minutes</option>
+                        <option value="15min" selected>15 Minutes</option>
+                        <option value="30min">30 Minutes</option>
+                        <option value="45min">45 Minutes</option>
+                        <option value="1h">1 Hour</option>
+                        <option value="2h">2 Hours</option>
+                        <option value="4h">4 Hours</option>
+                        <option value="1day">1 Day</option>
+                        <option value="1week">1 Week</option>
+                    </select>
+                </div>
+
+                <button id="analyzeBtn" class="btn-primary" aria-label="Analyze market">
+                    <span class="btn-icon">🧠</span>
+                    Analyze Market
+                </button>
+            </section>
+
+            <!-- Analysis Results -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <!-- Trading Signal -->
+                <div class="signal-card" id="signalCard">
+                    <div class="signal-header">
+                        <h2>AI Trading Signal</h2>
+                        <div class="signal-badge" id="signalBadge">WAIT</div>
+                    </div>
+                    <div class="confidence-bar-container">
+                        <div class="confidence-label">
+                            <span>Confidence</span>
+                            <span id="confidencePercent">0%</span>
+                        </div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidenceFill"></div>
+                        </div>
+                    </div>
+                    <div class="signal-reasoning">
+                        <h3>Analysis Reasoning</h3>
+                        <p id="reasoningText"></p>
+                    </div>
+                </div>
+
+                <!-- TradingView Chart -->
+                <div class="chart-container" id="chartContainer">
+                    <h3 class="chart-title">Live Chart</h3>
+                    <div class="tradingview-widget-container" id="tradingview-widget">
+                        <div id="tradingview_chart"></div>
+                    </div>
+                </div>
+
+                <!-- 3-Indicator Consensus System -->
+                <div class="indicators-grid">
+                    <!-- Indicator 1: RSI -->
+                    <div class="indicator-card">
+                        <div class="indicator-header">
+                            <span class="indicator-icon">📊</span>
+                            <h3>RSI (14)</h3>
+                        </div>
+                        <div class="indicator-value" id="mfiValue">--</div>
+                        <div class="indicator-status" id="mfiStatus">Loading...</div>
+                    </div>
+
+                    <!-- Indicator 2: Stochastic %K -->
+                    <div class="indicator-card">
+                        <div class="indicator-header">
+                            <span class="indicator-icon">📈</span>
+                            <h3>Stochastic %K</h3>
+                        </div>
+                        <div class="indicator-value" id="rsiValue">--</div>
+                        <div class="indicator-status" id="rsiStatus">Loading...</div>
+                    </div>
+
+                    <!-- Indicator 3: Stochastic %D -->
+                    <div class="indicator-card">
+                        <div class="indicator-header">
+                            <span class="indicator-icon">📉</span>
+                            <h3>Stochastic %D</h3>
+                        </div>
+                        <div class="indicator-value" id="emaValue">--</div>
+                        <div class="indicator-status" id="emaStatus">Loading...</div>
+                    </div>
+
+                    <!-- Indicator: S/R Signal -->
+                    <div class="indicator-card">
+                        <div class="indicator-header">
+                            <span class="indicator-icon">🎯</span>
+                            <h3>S/R Signal</h3>
+                        </div>
+                        <div class="indicator-value" id="stochValue">--</div>
+                        <div class="indicator-status" id="stochStatus">Loading...</div>
+                    </div>
+
+                    <!-- Support Level -->
+                    <div class="indicator-card">
+                        <div class="indicator-header">
+                            <span class="indicator-icon">🟢</span>
+                            <h3>Support Level</h3>
+                        </div>
+                        <div class="indicator-value" id="atrValue">--</div>
+                        <div class="indicator-status" id="atrStatus">Loading...</div>
+                    </div>
+
+                    <!-- Resistance Level -->
+                    <div class="indicator-card">
+                        <div class="indicator-header">
+                            <span class="indicator-icon">🔴</span>
+                            <h3>Resistance Level</h3>
+                        </div>
+                        <div class="indicator-value" id="adxValue">--</div>
+                        <div class="indicator-status" id="adxStatus">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Price Information -->
+                <div class="price-info-card">
+                    <h3>Current Market Data</h3>
+                    <div class="price-grid">
+                        <div class="price-item">
+                            <span class="price-label">Open</span>
+                            <span class="price-value" id="priceOpen">--</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">High</span>
+                            <span class="price-value" id="priceHigh">--</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">Low</span>
+                            <span class="price-value" id="priceLow">--</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">Close</span>
+                            <span class="price-value highlight" id="priceClose">--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing market data...</p>
+            </div>
+        </main>
+
+        <!-- Settings Panel -->
+        <footer class="settings-panel">
+            <div class="settings-container">
+                <div class="settings-header">
+                    <span class="settings-icon">⚙️</span>
+                    <h3>API Configuration</h3>
+                </div>
+                <div class="settings-content">
+                    <div class="input-group">
+                        <label for="apiKey">Twelve Data API Key</label>
+                        <input type="password" id="apiKey" class="input-field" placeholder="Enter your API key"
+                            aria-label="Enter Twelve Data API key">
+                    </div>
+                    <button id="saveApiBtn" class="btn-secondary" aria-label="Save API key">Save API Key</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
